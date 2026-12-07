@@ -2,47 +2,45 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0A192F">
-  <title>Amizade R2*D3</title>
-  <!-- Fontes: Inter para interface e Dancing Script para títulos e carta -->
+  <title>Acesso Privado · Giulia</title>
+  <!-- Fontes: Cherry Bomb para interface, Dancing Script para a carta final -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
-  <!-- Bootstrap Icons para o coração e demais ícones -->
+  <!-- Bootstrap Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- TELA 1: TRAVA DE ACESSO (QUIZ DAS CORES) -->
-  <div id="lock-screen" class="lock-screen">
+  <!-- Áudio de fundo em looping -->
+  <audio id="bg-music" loop src="audio/amizade.mp3"></audio>
+
+  <!-- ============================================================
+       TELA 1: TRAVA DE ACESSO (SELEÇÃO DE PERSONAGENS)
+       Só entra no site se clicar na GIULIA
+       ============================================================ -->
+  <div id="lock-screen" class="lock-screen active">
     <div class="lock-overlay">
       <div class="lock-header">
-        <div class="lock-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="11" width="16" height="10" rx="2.5"/>
-            <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
-          </svg>
-        </div>
         <h1>Acesso Privado</h1>
-        <p class="lock-question">Esse site tem acesso privado:<strong>Qual a cor favorita da Giulia?</strong></p>
+        <p class="lock-question">Escolha a personagem correta:<br><strong>Quem você vai escolher?</strong></p>
       </div>
-      <div class="grid-colors" id="grid-colors">
-        <button type="button" class="color-btn" data-color="#EF4444">Vermelho</button>
-        <button type="button" class="color-btn" data-color="#EC4899">Rosa</button>
-        <button type="button" class="color-btn" data-color="#2563EB" data-correct="true">Azul</button>
-        <button type="button" class="color-btn" data-color="#8B5CF6">Roxo</button>
+      <div class="grid-chars" id="grid-chars">
+        <!-- Cards injetados por script.js -->
       </div>
-      <p id="lock-error" class="lock-error hidden" role="alert">Cor incorreta, tente novamente</p>
+      <p id="lock-error" class="lock-error hidden">Personagem incorreta, tente novamente</p>
     </div>
   </div>
 
-  <!-- TELAS 2 E 3: FEED ESTILO REELS + CARTA FINAL (slides injetados pelo script.js) -->
+  <!-- ============================================================
+       TELA 2 & 3: FEED ESTILO REELS + CARTA FINAL
+       ============================================================ -->
   <div id="app" class="app hidden">
-    <div class="frame">
-      <div class="progress" id="progress" aria-hidden="true"></div>
-      <div class="reels-container" id="reels-container"></div>
+    <div class="reels-container" id="reels-container">
+      <!-- Conteúdo gerado dinamicamente -->
     </div>
   </div>
 

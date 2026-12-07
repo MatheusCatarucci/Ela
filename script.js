@@ -1,15 +1,28 @@
 /* ============================================================
    ELA — script.js
-   Aplicativo mobile-first: trava de cores → feed reels → carta final.
-
+   Aplicativo mobile-first: seleção de personagem → feed reels → carta final.
+   
    COMO EDITAR:
-   1. reelsData: substitua src, caption e date pelos seus arquivos.
+   1. charsData: substitua src pelas imagens da pasta assets/img.
+      Giulia (data-char="giulia") é a personagem correta.
+   2. reelsData: substitua src, caption e date pelos seus arquivos.
       type: 'video' ou 'image'.
-   2. Carta final: edite o conteúdo dentro de LETRA_CARTA.
+   3. Carta final: edite o conteúdo dentro de LETRA_CARTA.
    ============================================================ */
 
 /* ------------------------------------------------------------------
-   1. ESTRUTURA DE DADOS DOS REELS (fácil de editar)
+   1. PERSONAGENS DA TRAVA DE ACESSO
+   Giulia é a única opção correta.
+   ------------------------------------------------------------------ */
+const charsData = [
+  { name: 'Raíssa',  char: 'raissa',  src: 'assets/img/raissa.jpeg', neon: '#8B5CF6', correct: false },
+  { name: 'Matheus', char: 'matheus', src: 'assets/img/matheus.png', neon: '#EF4444', correct: false },
+  { name: 'Giulia',  char: 'giulia',  src: 'assets/img/giulia.jpg',  neon: '#2563EB', correct: true },
+  { name: 'Noni',    char: 'noni',    src: 'assets/img/noni',        neon: '#EC4899', correct: false },
+];
+
+/* ------------------------------------------------------------------
+   2. ESTRUTURA DE DADOS DOS REELS (fácil de editar)
    ------------------------------------------------------------------ */
 const reelsData = [
   {
@@ -45,64 +58,131 @@ const reelsData = [
 ];
 
 /* ------------------------------------------------------------------
-   2. TEXTO DA CARTA FINAL (edite aqui)
+   3. TEXTO DA CARTA FINAL (edite aqui)
    ------------------------------------------------------------------ */
 const LETRA_CARTA = `
   <!-- INSERIR TEXTO DA CARTA AQUI -->
-  <p>Minha querida Giulia,</p>
-  <p>Escrever esta carta é a melhor forma que encontrei de dizer tudo o que sinto por você.</p>
-  <p>Cada momento ao seu lado é um presente. Obrigado por existir e por escolher dividir a vida comigo.</p>
-  <p>Você é a minha cor favorita: azul, como o céu, como o mar, como a calmaria que encontro no seu olhar.</p>
-  <p>Com todo o meu amor,</p>
-  <p class="letter-signature">Seu,</p>
+  <p>Oiiii meu amor ❤️🩵💙🤍</p>
+  <p>Escrevi essa carta em ligação com você em um domingo aleatório.</p>
+  <p></p>
+  <p>Quero te dizer primeiramente:</p>
+  <p>Com todo o meu amor, eu sou extremamente feliz ao seu lado</p>
+  <p class="letter-signature">Matheus Catarucci</p>
 `;
 
 /* ------------------------------------------------------------------
-   3. ELEMENTOS DO DOM
+   4. ELEMENTOS DO DOM
    ------------------------------------------------------------------ */
 const lockScreen = document.getElementById('lock-screen');
 const app = document.getElementById('app');
 const reelsContainer = document.getElementById('reels-container');
-const progress = document.getElementById('progress');
-const gridColors = document.getElementById('grid-colors');
+const gridChars = document.getElementById('grid-chars');
 const lockError = document.getElementById('lock-error');
 
+let bgMusic = document.getElementById('bg-music');
+if (!bgMusic) {
+  bgMusic = document.createElement('audio');
+  bgMusic.id = 'bg-music';
+  bgMusic.loop = true;
+  bgMusic.src = 'audio/amizade.mp3';
+  document.body.appendChild(bgMusic);
+}
+
 let errorTimer;
+let musicStarted = false;
 
 /* ------------------------------------------------------------------
-   4. TRAVA DE ACESSO (QUIZ DAS CORES)
+   5. MÚSICA DE FUNDO EM LOOP
+   Tenta tocar ao carregar; se o navegador bloquear (mobile),
+   toca no primeiro toque do usuário.
    ------------------------------------------------------------------ */
-// Aplica a cor de cada botão a partir do data-color
-gridColors.querySelectorAll('.color-btn').forEach((btn) => {
-  btn.style.setProperty('--c', btn.dataset.color);
-});
-
-gridColors.addEventListener('click', (e) => {
-  const btn = e.target.closest('.color-btn');
-  if (!btn) return;
-
-  if (btn.dataset.correct === 'true') {
-    unlock();
-    return;
+function initMusic() {
+  if (musicStarted) return;
+  // Pula o primeiro segundo (espaço vazio no início da música)
+  bgMusic.currentTime = 1;
+  const promise = bgMusic.play();
+  if (promise !== undefined) {
+    promise.catch(() => {
+      // Autoplay bloqueado: toca no primeiro clique do usuário
+      const startOnce = () => {
+        bgMusic.currentTime = 1;
+        bgMusic.play().catch(() => {});
+        musicStarted = true;
+        document.removeEventListener('click', startOnce);
+        document.removeEventListener('touchstart', startOnce);
+      };
+      document.addEventListener('click', startOnce, { once: true });
+      document.addEventListener('touchstart', startOnce, { once: true });
+    });
   }
+  musicStarted = true;
+}
 
-  btn.classList.add('shake');
-  setTimeout(() => btn.classList.remove('shake'), 450);
+/* ------------------------------------------------------------------
+   6. MONTAGEM DA TRAVA — CARDS DE PERSONAGENS
+   ------------------------------------------------------------------ */
+function buildLockScreen() {
+  gridChars.innerHTML = '';
 
-  lockError.classList.remove('hidden');
-  clearTimeout(errorTimer);
-  errorTimer = setTimeout(() => lockError.classList.add('hidden'), 1800);
-});
+  charsData.forEach((char) => {
+    const card = document.createElement('div');
+    card.className = 'char-card';
+    card.dataset.char = char.char;
+
+    card.innerHTML = `
+      <img class="char-img" src="${char.src}" alt="${char.name}" loading="lazy">
+      <div class="char-name">${char.name}</div>
+      <div class="char-neon"></div>
+    `;
+
+    // Se a imagem falhar, mostra um placeholder colorido com a cor neon
+    const img = card.querySelector('img');
+    img.addEventListener('error', () => {
+      img.style.display = 'none';
+      card.style.background = char.neon;
+    });
+
+    card.addEventListener('click', () => {
+      if (char.correct) {
+        unlock();
+      } else {
+        card.classList.add('shake');
+        setTimeout(() => card.classList.remove('shake'), 450);
+
+        lockError.classList.remove('hidden');
+        clearTimeout(errorTimer);
+        errorTimer = setTimeout(() => lockError.classList.add('hidden'), 1800);
+      }
+    });
+
+    gridChars.appendChild(card);
+  });
+}
 
 function unlock() {
-  lockScreen.classList.add('hidden');
+  initMusic(); // inicia a música ao desbloquear
+
+  // Transição de saída do lock-screen
+  lockScreen.classList.add('fade-out');
+
+  // Prepara o app para entrar (remove o hidden para poder animar)
   app.classList.remove('hidden');
-  app.classList.add('enter');
+
+  // Pequeno delay para o navegador aplicar o display antes de animar a opacidade
+  requestAnimationFrame(() => {
+    app.classList.add('visible');
+  });
+
+  // Após a transição de saída (500ms), esconde o lock-screen totalmente
+  setTimeout(() => {
+    lockScreen.classList.add('hidden');
+  }, 500);
+
   initApp();
 }
 
 /* ------------------------------------------------------------------
-   5. MONTAGEM DO FEED (REELS + CARTA FINAL)
+   7. MONTAGEM DO FEED (REELS + CARTA FINAL)
    ------------------------------------------------------------------ */
 function initApp() {
   reelsContainer.innerHTML = '';
@@ -114,7 +194,7 @@ function initApp() {
 
     const media = reel.type === 'video'
       ? `<video class="reel-media" muted loop playsinline preload="metadata" src="${reel.src}"></video>
-         <button type="button" class="reel-sound glass-btn" data-index="${index}" aria-label="Alternar som"><i class="bi bi-volume-mute"></i><i class="bi bi-volume-up"></i></button>`
+         <button type="button" class="reel-sound" data-index="${index}" aria-label="Alternar som"><i class="bi bi-volume-mute"></i><i class="bi bi-volume-up"></i></button>`
       : `<img class="reel-media" src="${reel.src}" alt="Momento ${index + 1}" loading="${index === 0 ? 'eager' : 'lazy'}">
          <div class="reel-placeholder">Imagem indisponível</div>`;
 
@@ -131,11 +211,10 @@ function initApp() {
       ${hint}
       <div class="double-tap-heart" aria-hidden="true"><i class="bi bi-heart-fill"></i></div>
       <div class="reel-controls-like">
-        <button type="button" class="like-btn glass-btn" aria-label="Curtir" aria-pressed="false"><i class="bi bi-heart"></i><i class="bi bi-heart-fill"></i></button>
+        <button type="button" class="like-btn" aria-label="Curtir" aria-pressed="false"><i class="bi bi-heart"></i><i class="bi bi-heart-fill"></i></button>
       </div>
     `;
 
-    // Se a imagem falhar, mostra o degradê de reserva
     const img = slide.querySelector('img');
     if (img) {
       img.addEventListener('error', () => {
@@ -155,11 +234,10 @@ function initApp() {
       <div class="paper-noise" aria-hidden="true"></div>
       ${LETRA_CARTA}
     </div>
-    <button type="button" class="btn-back" id="btn-back" aria-label="Voltar ao início">Voltar ao início</button>
+    <button type="button" class="btn-back" id="btn-back">Voltar ao início</button>
   `;
   reelsContainer.appendChild(letterSlide);
 
-  buildProgress();
   setupVideoObserver();
   setupLikes();
   setupSound();
@@ -169,29 +247,7 @@ function initApp() {
 }
 
 /* ------------------------------------------------------------------
-   6. BARRA DE PROGRESSO (segmentos por slide)
-   ------------------------------------------------------------------ */
-function buildProgress() {
-  progress.innerHTML = '';
-  for (let i = 0; i < reelsData.length + 1; i++) {
-    progress.appendChild(document.createElement('span'));
-  }
-  updateProgress();
-}
-
-function getActiveIndex() {
-  return Math.round(reelsContainer.scrollTop / reelsContainer.clientHeight);
-}
-
-function updateProgress() {
-  const active = getActiveIndex();
-  [...progress.children].forEach((seg, i) => {
-    seg.classList.toggle('done', i <= active);
-  });
-}
-
-/* ------------------------------------------------------------------
-   7. VÍDEOS: autoplay quando visível, pausa quando sai da tela
+   8. VÍDEOS: autoplay quando visível, pausa quando sai da tela
    ------------------------------------------------------------------ */
 function setupVideoObserver() {
   const observer = new IntersectionObserver(
@@ -213,7 +269,7 @@ function setupVideoObserver() {
 }
 
 /* ------------------------------------------------------------------
-   8. CURTIDAS
+   9. CURTIDAS (LIKE)
    ------------------------------------------------------------------ */
 function setupLikes() {
   reelsContainer.addEventListener('click', (e) => {
@@ -232,7 +288,7 @@ function toggleLike(btn) {
 }
 
 /* ------------------------------------------------------------------
-   9. BOTÃO DE SOM
+   10. BOTÃO DE SOM (ativo por slide de vídeo)
    ------------------------------------------------------------------ */
 function setupSound() {
   reelsContainer.addEventListener('click', (e) => {
@@ -253,7 +309,7 @@ function setupSound() {
 }
 
 /* ------------------------------------------------------------------
-   10. DUPLO TOQUE → coração grande + curtida automática
+   11. DUPLO TOQUE → coração grande + curtida automática
    ------------------------------------------------------------------ */
 let lastTap = 0;
 
@@ -271,7 +327,6 @@ function setupDoubleTap() {
     }
   }, { passive: false });
 
-  // Atalho no desktop
   reelsContainer.addEventListener('dblclick', (e) => {
     if (e.target.closest('button')) return;
     handleDoubleTap();
@@ -279,7 +334,9 @@ function setupDoubleTap() {
 }
 
 function handleDoubleTap() {
-  const slide = reelsContainer.querySelectorAll('.reel-slide')[getActiveIndex()];
+  const slideHeight = window.innerHeight;
+  const activeIndex = Math.round(reelsContainer.scrollTop / slideHeight);
+  const slide = reelsContainer.querySelector(`.reel-slide[data-index="${activeIndex}"]`);
   if (!slide || slide.classList.contains('letter-slide')) return;
 
   const likeBtn = slide.querySelector('.like-btn');
@@ -291,7 +348,7 @@ function handleDoubleTap() {
 }
 
 /* ------------------------------------------------------------------
-   11. "VOLTAR AO INÍCIO"
+   12. "VOLTAR AO INÍCIO" (carta final)
    ------------------------------------------------------------------ */
 function setupBackButton() {
   document.getElementById('btn-back').addEventListener('click', () => {
@@ -300,7 +357,7 @@ function setupBackButton() {
 }
 
 /* ------------------------------------------------------------------
-   12. SCROLL: atualiza progresso e esconde a dica "Arraste para cima"
+   13. SCROLL: atualiza barra de progresso e esconde dica
    ------------------------------------------------------------------ */
 function setupScroll() {
   const hint = document.querySelector('.scroll-hint');
@@ -311,8 +368,23 @@ function setupScroll() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      updateProgress();
       ticking = false;
     });
   }, { passive: true });
 }
+
+/* ------------------------------------------------------------------
+   INICIALIZAÇÃO
+   ------------------------------------------------------------------ */
+document.addEventListener('DOMContentLoaded', () => {
+  // Garante que o elemento de áudio exista
+  if (!document.getElementById('bg-music')) {
+    const audio = document.createElement('audio');
+    audio.id = 'bg-music';
+    audio.loop = true;
+    audio.src = 'audio/amizade.mp3';
+    document.body.appendChild(audio);
+  }
+
+  buildLockScreen();
+});

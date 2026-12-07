@@ -1,5 +1,5 @@
 /* ============================================================
-   ELA — style.css (mobile-first, tema azul)
+   ELA — Aplicativo mobile-first (tema azul)
    Paleta: #0A192F | #1E3A8A | #2563EB | #60A5FA | #F8FAFC
    ============================================================ */
 
@@ -10,11 +10,12 @@
   --blue-sky: #60A5FA;
   --text-light: #F8FAFC;
   --error: #EF4444;
-  --glass: rgba(10, 25, 47, 0.42);
-  --glass-border: rgba(248, 250, 252, 0.16);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Cores neon dos personagens */
+  --neon-raissa: #8B5CF6;   /* roxo */
+  --neon-matheus: #EF4444; /* vermelho */
+  --neon-giulia: #2563EB;  /* azul */
+  --neon-noni: #EC4899;    /* rosa */
 }
 
 * {
@@ -27,169 +28,173 @@
 html {
   touch-action: manipulation;
   overflow: hidden;
-  height: 100%;
 }
 
 body {
+  margin: 0;
   background: var(--blue-deep);
   color: var(--text-light);
   font-family: 'Cherry Bomb', cursive;
-  -webkit-font-smoothing: antialiased;
-  width: 100%;
-  height: 100vh;
+  width: 100vw;
   height: 100dvh;
+  height: 100vh;
   overflow: hidden;
   overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
 }
 
-button { font-family: inherit; }
-button:focus-visible { outline: 3px solid var(--blue-sky); outline-offset: 3px; }
-
-.hidden { display: none !important; }
-
-/* ============================================================
-   MOLDURA (tela cheia no celular, "aparelho" no desktop)
-   ============================================================ */
-.frame {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+.hidden {
+  display: none !important;
 }
 
 /* ============================================================
-   TRAVA DE ACESSO
+   TRAVA DE ACESSO — CARDS DE PERSONAGENS
    ============================================================ */
 .lock-screen {
   position: fixed;
   inset: 0;
   z-index: 100;
+  background: var(--blue-deep);
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(120% 70% at 85% -10%, rgba(37, 99, 235, 0.45) 0%, transparent 60%),
-    radial-gradient(90% 60% at 0% 110%, rgba(96, 165, 250, 0.22) 0%, transparent 65%),
-    var(--blue-deep);
-  transition: opacity 0.6s ease, visibility 0.6s ease;
+  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
 }
 
 .lock-screen.hidden {
-  display: flex !important;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
+/* Saída suave da tela de trava */
+.lock-screen.fade-out {
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+}
+
 .lock-overlay {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: calc(24px + var(--safe-top)) 22px calc(24px + var(--safe-bottom));
+  width: 90%;
+  max-width: 430px;
   text-align: center;
+  padding: 10px;
 }
-
-.lock-icon {
-  width: 56px;
-  height: 56px;
-  margin: 0 auto 18px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  color: var(--blue-sky);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-.lock-icon svg { width: 24px; height: 24px; }
 
 .lock-header h1 {
   font-family: 'Cherry Bomb', cursive;
-  font-size: 2.8rem;
-  line-height: 1.1;
+  font-size: 2.6rem;
+  color: var(--blue-sky);
+  margin-bottom: 0.5rem;
   font-weight: 700;
-  color: var(--text-light);
-  margin-bottom: 12px;
 }
 
 .lock-question {
-  font-size: 1.02rem;
-  line-height: 1.6;
-  color: rgba(248, 250, 252, 0.72);
-  margin-bottom: 26px;
-}
-
-.lock-question strong {
-  display: block;
-  margin-top: 4px;
   font-size: 1.2rem;
-  font-weight: 600;
+  line-height: 1.6;
   color: var(--text-light);
+  margin-bottom: 2rem;
 }
 
-.grid-colors {
+.grid-chars {
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr;
-  gap: 14px;
-  height: 52vh;
-  height: 52dvh;
-  max-height: 460px;
+  gap: 1rem;
+  height: 62vh;
+  max-height: 520px;
 }
 
-.color-btn {
-  --c: #2563EB;
+.char-card {
   position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.12s ease;
   display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
+  flex-direction: column;
+}
+
+.char-card:active {
+  transform: scale(0.95);
+}
+
+.char-img {
   width: 100%;
   height: 100%;
-  padding: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 24px;
-  color: #fff;
-  font-weight: 600;
-  font-size: 1.1rem;
-  letter-spacing: 0.2px;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
-  cursor: pointer;
-  overflow: hidden;
-  background: var(--c);
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 45%),
-    linear-gradient(180deg, var(--c) 0%, color-mix(in srgb, var(--c) 72%, #000) 100%);
-  box-shadow:
-    0 14px 30px -12px color-mix(in srgb, var(--c) 70%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transition: transform 0.15s var(--ease), filter 0.2s ease;
+  object-fit: cover;
+  display: block;
+  background: var(--blue-royal);
 }
 
-.color-btn:active { transform: scale(0.95); filter: brightness(0.94); }
+/* Nome do personagem centralizado na parte de baixo, dentro do card */
+.char-name {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 10px;
+  text-align: center;
+  font-family: 'Cherry Bomb', cursive;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 100%);
+  pointer-events: none;
+}
 
+/* Bordas neon por personagem */
+.char-neon {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  pointer-events: none;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.char-card[data-char="raissa"] .char-neon {
+  border: 4px solid var(--neon-raissa);
+  box-shadow: 0 0 15px var(--neon-raissa), inset 0 0 15px var(--neon-raissa);
+}
+
+.char-card[data-char="matheus"] .char-neon {
+  border: 4px solid var(--neon-matheus);
+  box-shadow: 0 0 15px var(--neon-matheus), inset 0 0 15px var(--neon-matheus);
+}
+
+.char-card[data-char="giulia"] .char-neon {
+  border: 4px solid var(--neon-giulia);
+  box-shadow: 0 0 20px var(--neon-giulia), inset 0 0 20px var(--neon-giulia);
+}
+
+.char-card[data-char="noni"] .char-neon {
+  border: 4px solid var(--neon-noni);
+  box-shadow: 0 0 15px var(--neon-noni), inset 0 0 15px var(--neon-noni);
+}
+
+/* Animação de tremor para erro */
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   20%, 60% { transform: translateX(-9px); }
   40%, 80% { transform: translateX(9px); }
 }
 
-.shake { animation: shake 0.45s ease; }
+.shake {
+  animation: shake 0.45s ease;
+}
 
 .lock-error {
-  margin: 20px auto 0;
-  padding: 9px 16px;
-  width: fit-content;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #FECACA;
-  background: rgba(239, 68, 68, 0.14);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  border-radius: 999px;
+  margin-top: 1.2rem;
+  font-size: 0.95rem;
+  color: var(--error);
+  font-weight: 700;
   animation: fadeIn 0.3s ease;
+}
+
+.lock-error.hidden {
+  display: none;
 }
 
 @keyframes fadeIn {
@@ -205,155 +210,128 @@ button:focus-visible { outline: 3px solid var(--blue-sky); outline-offset: 3px; 
   inset: 0;
   z-index: 10;
   background: var(--blue-deep);
-}
-
-.app.enter { animation: appIn 0.7s var(--ease) both; }
-
-@keyframes appIn {
-  from { opacity: 0; transform: scale(1.03); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-.progress {
-  position: absolute;
-  top: calc(10px + var(--safe-top));
-  left: 14px;
-  right: 14px;
-  z-index: 40;
   display: flex;
-  gap: 5px;
-  pointer-events: none;
+  flex-direction: column;
+  width: 100vw;
+  height: 100dvh;
+  height: 100vh;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.progress span {
-  flex: 1;
-  height: 3px;
-  border-radius: 3px;
-  background: rgba(248, 250, 252, 0.3);
-  transition: background 0.3s ease;
+.app.hidden {
+  display: none !important;
+  opacity: 0;
+  transform: scale(1.05);
 }
 
-.progress span.done { background: var(--text-light); }
+.app.visible {
+  opacity: 1;
+  transform: scale(1);
+}
 
 .reels-container {
-  height: 100%;
+  height: 100dvh;
+  height: 100vh;
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
-  scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
+  scrollbar-width: none;
 }
 
-.reels-container::-webkit-scrollbar { display: none; }
+.reels-container::-webkit-scrollbar {
+  display: none;
+}
 
+/* Cada slide ocupa exatamente uma tela */
 .reel-slide {
-  height: 100%;
+  height: 100dvh;
+  height: 100vh;
   scroll-snap-align: start;
-  scroll-snap-stop: always;
   position: relative;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   background: var(--blue-deep);
+  overflow: hidden;
 }
 
 .reel-media {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
+  height: 100dvh;
+  height: 100vh;
   object-fit: cover;
   display: block;
   background: var(--blue-royal);
 }
 
-/* Degradê para dar leitura ao texto sobre qualquer mídia */
-.reel-slide:not(.letter-slide)::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 48%;
-  background: linear-gradient(180deg, transparent 0%, rgba(10, 25, 47, 0.55) 55%, rgba(10, 25, 47, 0.92) 100%);
-  pointer-events: none;
-}
-
 .reel-placeholder {
   position: absolute;
   inset: 0;
-  display: none;
+  background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-royal) 45%, var(--blue-main) 100%);
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-royal) 45%, var(--blue-main) 100%);
-  color: rgba(248, 250, 252, 0.8);
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.reel-info {
-  position: absolute;
-  z-index: 10;
-  left: 22px;
-  right: 96px;
-  bottom: calc(30px + var(--safe-bottom));
-  pointer-events: none;
-}
-
-.reel-date {
-  display: inline-block;
-  margin-bottom: 10px;
-  padding: 5px 12px;
-  font-size: 0.78rem;
-  font-weight: 500;
   color: var(--text-light);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  border-radius: 999px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  font-family: 'Cherry Bomb', cursive;
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
 .reel-caption {
-  font-size: 1.3rem;
-  line-height: 1.35;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  position: absolute;
+  bottom: 100px;
+  left: 20px;
+  right: 20px;
+  font-size: 1rem;
+  color: var(--text-light);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+  font-family: 'Cherry Bomb', cursive;
+}
+
+.reel-date {
+  position: absolute;
+  bottom: 70px;
+  left: 20px;
+  font-size: 0.8rem;
+  color: var(--blue-sky);
+  pointer-events: none;
+  font-family: 'Cherry Bomb', cursive;
 }
 
 /* ============================================================
-   CONTROLES
+   CONTROLES (like, som, dicas)
    ============================================================ */
-.glass-btn {
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--glass-border);
-  border-radius: 50%;
-  background: var(--glass);
-  color: var(--text-light);
-  cursor: pointer;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: transform 0.15s var(--ease), color 0.2s ease, background 0.2s ease;
-}
-
 .reel-sound {
   position: absolute;
-  top: calc(28px + var(--safe-top));
+  top: calc(28px + var(--safe-top, 0));
   right: 16px;
   z-index: 20;
   width: 42px;
   height: 42px;
-  font-size: 1.05rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--text-light);
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-size: 1.05rem;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .reel-controls-like {
   position: absolute;
   z-index: 20;
   right: 18px;
-  bottom: calc(26px + var(--safe-bottom));
+  bottom: calc(26px + var(--safe-bottom, 0));
 }
 
 .like-btn {
@@ -363,11 +341,19 @@ button:focus-visible { outline: 3px solid var(--blue-sky); outline-offset: 3px; 
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform 0.12s;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
-.like-btn:active, .reel-sound:active { transform: scale(0.88); }
+.like-btn:active {
+  transform: scale(0.88);
+}
 
-/* Ícones Bootstrap do coração — centralização perfeita */
 .like-btn i {
   position: absolute;
   top: 50%;
@@ -409,6 +395,7 @@ button:focus-visible { outline: 3px solid var(--blue-sky); outline-offset: 3px; 
 
 .like-btn.pop { animation: pop 0.32s var(--ease); }
 
+/* Animação de coração do double tap */
 .double-tap-heart {
   position: absolute;
   top: 50%;
@@ -428,21 +415,31 @@ button:focus-visible { outline: 3px solid var(--blue-sky); outline-offset: 3px; 
   opacity: 0.95;
 }
 
+.double-tap-heart i {
+  display: inline-block;
+}
+
+/* Indicador "Arraste para cima" (apenas primeiro slide) */
 .scroll-hint {
   position: absolute;
   z-index: 20;
   left: 50%;
-  bottom: calc(96px + var(--safe-bottom));
+  bottom: calc(96px + var(--safe-bottom, 0));
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
   color: var(--text-light);
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 700;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
   pointer-events: none;
   animation: bounce 2.2s infinite;
+}
+
+.scroll-hint.hidden {
+  display: none;
 }
 
 .arrow-up {
@@ -450,33 +447,30 @@ button:focus-visible { outline: 3px solid var(--blue-sky); outline-offset: 3px; 
   height: 16px;
   border-left: 2px solid var(--text-light);
   border-top: 2px solid var(--text-light);
-  transform: rotate(45deg);
+  transform: rotate(-45deg);
 }
 
 @keyframes bounce {
   0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(-9px); }
+  50% { transform: translateX(-50%) translateY(-10px); }
 }
 
 /* ============================================================
-   CARTA FINAL — design físico e texto em papel amassado
+   CARTA FINAL (último slide do scroll-snap)
    ============================================================ */
-
-/* Textura de papel amassado (sem imagem externa, só CSS/SVG embutido) */
 .paper-noise {
   position: absolute;
   inset: 0;
   opacity: 0.35;
   pointer-events: none;
   z-index: 1;
-  /* Simulação de grão/papel com SVG ruidoso */
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
 }
 
 .letter-slide {
   display: flex;
   flex-direction: column;
-  padding: calc(34px + var(--safe-top)) 14px calc(18px + var(--safe-bottom));
+  padding: calc(34px + var(--safe-top, 0)) 14px calc(18px + var(--safe-bottom, 0));
   background:
     radial-gradient(100% 60% at 50% 0%, rgba(37, 99, 235, 0.25) 0%, transparent 65%),
     #EFF6FF;
@@ -525,7 +519,6 @@ button:focus-visible { outline: 3px solid var(--blue-sky); outline-offset: 3px; 
     0 0 20px rgba(37, 99, 235, 0.12) inset;
 }
 
-/* Barra de rolagem da carta — totalmente invisível */
 .letter-card::-webkit-scrollbar {
   display: none;
 }
@@ -573,10 +566,7 @@ button:focus-visible { outline: 3px solid var(--blue-sky); outline-offset: 3px; 
     0 10px 30px -10px rgba(0, 0, 0, 0.35),
     0 0 0 1px rgba(255, 255, 255, 0.7) inset;
   transition: transform 0.15s var(--ease), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
-}
-
-.btn-back i {
-  font-size: 0.95rem;
+  font-family: 'Cherry Bomb', cursive;
 }
 
 .btn-back:hover {
@@ -593,36 +583,42 @@ button:focus-visible { outline: 3px solid var(--blue-sky); outline-offset: 3px; 
 }
 
 /* ============================================================
-   DESKTOP: moldura de celular centralizada
+   TRAVA VISUAL / CENTRALIZAÇÃO EM DESKTOP
    ============================================================ */
 @media (min-width: 431px) {
-  body {
-    display: grid;
-    place-items: center;
-    background:
-      radial-gradient(60% 60% at 50% 40%, rgba(37, 99, 235, 0.22) 0%, transparent 70%),
-      #050D1A;
-  }
-
-  .lock-screen, .app {
-    position: static;
-    inset: auto;
-    width: 430px;
-    height: min(932px, 92vh);
-    border-radius: 36px;
+  body,
+  .lock-screen,
+  .app {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.75);
   }
 
-  .lock-screen.hidden, .app.hidden { display: none !important; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .lock-overlay,
+  #reels-container {
+    width: 430px;
+    max-width: 92vw;
+    height: 932px;
+    max-height: 92vh;
   }
-  .reels-container { scroll-behavior: auto; }
+
+  .lock-screen {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .app {
+    align-items: stretch;
+    justify-content: stretch;
+  }
+
+  .reels-container {
+    overflow-y: auto;
+  }
+
+  body {
+    background: var(--blue-deep);
+  }
 }
