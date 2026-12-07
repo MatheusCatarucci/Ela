@@ -17,7 +17,7 @@
 const charsData = [
   { name: 'Raíssa',  char: 'raissa',  src: 'assets/img/raissa.jpeg', neon: '#8B5CF6', correct: false },
   { name: 'Matheus', char: 'matheus', src: 'assets/img/matheus.png', neon: '#EF4444', correct: false },
-  { name: 'Giulia',  char: 'giulia',  src: 'assets/img/giulia.jpg',  neon: '#2563EB', correct: true },
+  { name: 'Giulia',  char: 'giulia',  src: 'assets/img/giulia.jpeg', neon: '#2563EB', correct: true },
   { name: 'Noni',    char: 'noni',    src: 'assets/img/noni',        neon: '#EC4899', correct: false },
 ];
 
