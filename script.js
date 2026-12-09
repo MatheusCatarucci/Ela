@@ -1,12 +1,12 @@
 /* ============================================================
    ELA — script.js
-   Aplicativo mobile-first: seleção de personagem → feed reels → carta final.
+   Aplicativo mobile-first: seleção de personagem → vídeos → fotos → carta final.
    
    COMO EDITAR:
    1. charsData: substitua src pelas imagens da pasta assets/img.
       Giulia (data-char="giulia") é a personagem correta.
-   2. reelsData: substitua src, caption e date pelos seus arquivos.
-      type: 'video' ou 'image'.
+   2. reelsData: coloque PRIMEIRO os vídeos, DEPOIS as fotos.
+      type: 'video' ou 'image'. Preencha src, caption e date com seus arquivos.
    3. Carta final: edite o conteúdo dentro de LETRA_CARTA.
    ============================================================ */
 
@@ -23,37 +23,126 @@ const charsData = [
 
 /* ------------------------------------------------------------------
    2. ESTRUTURA DE DADOS DOS REELS (fácil de editar)
+      Vídeos primeiro (looping, com pausa por clique).
+      Fotos depois (a música "amizade" toca aqui).
+      Preencha caption e date com suas descrições/datas.
    ------------------------------------------------------------------ */
 const reelsData = [
+  // ====== VÍDEOS ======
   {
-    type: 'image',
-    src: 'https://placehold.co/430x932/2563EB/F8FAFC?text=Momento+1',
-    caption: 'Cada sorriso seu ilumina meu dia.',
-    date: 'Janeiro de 2024'
-  },
-  {
-    type: 'image',
-    src: 'https://placehold.co/430x932/1E3A8A/F8FAFC?text=Momento+2',
-    caption: 'Do jeitinho que só a gente tem.',
-    date: 'Fevereiro de 2024'
+    type: 'video',
+    src: 'assets/video/giulia_na_viotto.mp4',
+    caption: '',
+    date: ''
   },
   {
     type: 'video',
-    src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-    caption: 'Risos que guardo para sempre.',
-    date: 'Março de 2024'
+    src: 'assets/video/matheus_e_giulia_vitoria.mp4',
+    caption: '',
+    date: ''
+  },
+  {
+    type: 'video',
+    src: 'assets/video/role_escada.mp4',
+    caption: '',
+    date: ''
+  },
+  {
+    type: 'video',
+    src: 'assets/video/terraco.mp4',
+    caption: '',
+    date: ''
+  },
+  // ====== FOTOS ======
+  {
+    type: 'image',
+    src: 'assets/img/giulia_brinquedo.jpg',
+    caption: '',
+    date: ''
   },
   {
     type: 'image',
-    src: 'https://placehold.co/430x932/60A5FA/0A192F?text=Momento+4',
-    caption: 'Você é a minha cor favorita.',
-    date: 'Abril de 2024'
+    src: 'assets/img/giulia_cachorros.jpg',
+    caption: '',
+    date: ''
   },
   {
     type: 'image',
-    src: 'https://placehold.co/430x932/2563EB/ffffff?text=Último+Reel',
-    caption: 'E agora, a carta…',
-    date: 'Maio de 2024'
+    src: 'assets/img/giulia_descansando.jpg',
+    caption: '',
+    date: ''
+  },
+  {
+    type: 'image',
+    src: 'assets/img/giulia_desenho_catarucci.jpg',
+    caption: '',
+    date: ''
+  },
+  {
+    type: 'image',
+    src: 'assets/img/giulia_e_matheus_penultiumo_dia_senai.jpg',
+    caption: '',
+    date: ''
+  },
+  {
+    type: 'image',
+    src: 'assets/img/giulia_e_matheus_sesi.jpg',
+    caption: '',
+    date: ''
+  },
+  {
+    type: 'image',
+    src: 'assets/img/giulia_e_raissa_cores.jpg',
+    caption: '',
+    date: ''
+  },
+  {
+    type: 'image',
+    src: 'assets/img/giulia_estudando_com_matheus.jpeg',
+    caption: '',
+    date: ''
+  },
+  {
+    type: 'image',
+    src: 'assets/img/giulia_estudando.jpg',
+    caption: '',
+    date: ''
+  },
+  {
+    type: 'image',
+    src: 'assets/img/matheus_e_fran.jpg',
+    caption: '',
+    date: ''
+  },
+  {
+    type: 'image',
+    src: 'assets/img/matheus_mudanca.jpeg',
+    caption: '',
+    date: ''
+  },
+  {
+    type: 'image',
+    src: 'assets/img/matheus_terminal.jpg',
+    caption: '',
+    date: ''
+  },
+  {
+    type: 'image',
+    src: 'assets/img/niver_fran.jpg',
+    caption: '',
+    date: ''
+  },
+  {
+    type: 'image',
+    src: 'assets/img/terraco.jpg',
+    caption: '',
+    date: ''
+  },
+  {
+    type: 'image',
+    src: 'assets/img/vila_viotto.jpg',
+    caption: '',
+    date: ''
   }
 ];
 
@@ -62,12 +151,12 @@ const reelsData = [
    ------------------------------------------------------------------ */
 const LETRA_CARTA = `
   <!-- INSERIR TEXTO DA CARTA AQUI -->
-  <p>Oiiii meu amor ❤️🩵💙🤍</p>
-  <p>Escrevi essa carta em ligação com você em um domingo aleatório.</p>
-  <p></p>
-  <p>Quero te dizer primeiramente:</p>
-  <p>Com todo o meu amor, eu sou extremamente feliz ao seu lado</p>
-  <p class="letter-signature">Matheus Catarucci</p>
+  <p>Minha querida Giulia,</p>
+  <p>Escrever esta carta é a melhor forma que encontrei de dizer tudo o que sinto por você.</p>
+  <p>Cada momento ao seu lado é um presente. Obrigado por existir e por escolher dividir a vida comigo.</p>
+  <p>Você é a minha cor favorita: azul, como o céu, como o mar, como a calmaria que encontro no seu olhar.</p>
+  <p>Com todo o meu amor,</p>
+  <p class="letter-signature">Seu,</p>
 `;
 
 /* ------------------------------------------------------------------
@@ -78,6 +167,7 @@ const app = document.getElementById('app');
 const reelsContainer = document.getElementById('reels-container');
 const gridChars = document.getElementById('grid-chars');
 const lockError = document.getElementById('lock-error');
+const correctMessage = document.getElementById('correct-message');
 
 let bgMusic = document.getElementById('bg-music');
 if (!bgMusic) {
@@ -90,20 +180,21 @@ if (!bgMusic) {
 
 let errorTimer;
 let musicStarted = false;
+let musicShouldPlay = false; // só toca quando chegar nas fotos
 
 /* ------------------------------------------------------------------
    5. MÚSICA DE FUNDO EM LOOP
-   Tenta tocar ao carregar; se o navegador bloquear (mobile),
-   toca no primeiro toque do usuário.
+      Toca apenas quando o feed chega nas fotos.
+      Pula 1 segundo (espaço vazio no início).
    ------------------------------------------------------------------ */
 function initMusic() {
   if (musicStarted) return;
-  // Pula o primeiro segundo (espaço vazio no início da música)
+  if (!musicShouldPlay) return;
+
   bgMusic.currentTime = 1;
   const promise = bgMusic.play();
   if (promise !== undefined) {
     promise.catch(() => {
-      // Autoplay bloqueado: toca no primeiro clique do usuário
       const startOnce = () => {
         bgMusic.currentTime = 1;
         bgMusic.play().catch(() => {});
@@ -119,7 +210,21 @@ function initMusic() {
 }
 
 /* ------------------------------------------------------------------
-   6. MONTAGEM DA TRAVA — CARDS DE PERSONAGENS
+   6. TELA CHEIA AUTOMÁTICA
+   ------------------------------------------------------------------ */
+function requestFullscreen() {
+  const el = document.documentElement;
+  if (el.requestFullscreen) {
+    el.requestFullscreen();
+  } else if (el.webkitRequestFullscreen) {
+    el.webkitRequestFullscreen();
+  } else if (el.msRequestFullscreen) {
+    el.msRequestFullscreen();
+  }
+}
+
+/* ------------------------------------------------------------------
+   7. MONTAGEM DA TRAVA — CARDS DE PERSONAGENS
    ------------------------------------------------------------------ */
 function buildLockScreen() {
   gridChars.innerHTML = '';
@@ -135,7 +240,6 @@ function buildLockScreen() {
       <div class="char-neon"></div>
     `;
 
-    // Se a imagem falhar, mostra um placeholder colorido com a cor neon
     const img = card.querySelector('img');
     img.addEventListener('error', () => {
       img.style.display = 'none';
@@ -160,29 +264,45 @@ function buildLockScreen() {
 }
 
 function unlock() {
-  initMusic(); // inicia a música ao desbloquear
+  // Mostra a mensagem de acerto
+  showCorrectMessage();
+
+  // Tela cheia ao desbloquear
+  requestFullscreen();
 
   // Transição de saída do lock-screen
   lockScreen.classList.add('fade-out');
-
-  // Prepara o app para entrar (remove o hidden para poder animar)
   app.classList.remove('hidden');
 
-  // Pequeno delay para o navegador aplicar o display antes de animar a opacidade
   requestAnimationFrame(() => {
     app.classList.add('visible');
   });
 
-  // Após a transição de saída (500ms), esconde o lock-screen totalmente
   setTimeout(() => {
     lockScreen.classList.add('hidden');
   }, 500);
 
-  initApp();
+  // Aguarda a mensagem de acerto desaparecer (3s) antes de iniciar o feed,
+  // assim o primeiro vídeo só começa quando a mensagem some
+  setTimeout(() => {
+    initApp();
+  }, 3000);
+}
+
+/* Exibe a mensagem "PERSONAGEM CORRETO!!" suavemente */
+function showCorrectMessage() {
+  correctMessage.classList.remove('hidden');
+  correctMessage.classList.add('visible');
+
+  // Some após 3 segundos com suavidade
+  setTimeout(() => {
+    correctMessage.classList.remove('visible');
+    correctMessage.classList.add('hidden');
+  }, 3000);
 }
 
 /* ------------------------------------------------------------------
-   7. MONTAGEM DO FEED (REELS + CARTA FINAL)
+   8. MONTAGEM DO FEED (REELS + CARTA FINAL)
    ------------------------------------------------------------------ */
 function initApp() {
   reelsContainer.innerHTML = '';
@@ -191,19 +311,31 @@ function initApp() {
     const slide = document.createElement('div');
     slide.className = 'reel-slide';
     slide.dataset.index = index;
+    slide.dataset.type = reel.type;
 
-    const media = reel.type === 'video'
-      ? `<video class="reel-media" muted loop playsinline preload="metadata" src="${reel.src}"></video>
-         <button type="button" class="reel-sound" data-index="${index}" aria-label="Alternar som"><i class="bi bi-volume-mute"></i><i class="bi bi-volume-up"></i></button>`
-      : `<img class="reel-media" src="${reel.src}" alt="Momento ${index + 1}" loading="${index === 0 ? 'eager' : 'lazy'}">
-         <div class="reel-placeholder">Imagem indisponível</div>`;
+    // Mídia
+    let mediaHtml = '';
+    if (reel.type === 'video') {
+      mediaHtml = `
+        <video class="reel-media" loop playsinline preload="metadata" src="${reel.src}" poster="https://placehold.co/430x932/1E3A8A/F8FAFC?text=V%C3%ADdeo"></video>
+        <div class="pause-overlay" id="pause-${index}">
+          <div class="pause-icon">⏸</div>
+        </div>
+        <button type="button" class="reel-sound" data-index="${index}" aria-label="Alternar som"><i class="bi bi-volume-mute" style="display:none;"></i><i class="bi bi-volume-up"></i></button>
+      `;
+    } else {
+      mediaHtml = `
+        <img class="reel-media" src="${reel.src}" alt="Momento ${index + 1}" loading="${index === 0 ? 'eager' : 'lazy'}">
+        <div class="reel-placeholder">Imagem indisponível</div>
+      `;
+    }
 
     const hint = index === 0
-      ? `<div class="scroll-hint"><div class="arrow-up"></div><span>Arraste para cima</span></div>`
+      ? `<div class="scroll-hint"><i class="bi bi-arrow-up"></i><span>Arraste para cima</span></div>`
       : '';
 
     slide.innerHTML = `
-      ${media}
+      ${mediaHtml}
       <div class="reel-info">
         ${reel.date ? `<span class="reel-date">${reel.date}</span>` : ''}
         <p class="reel-caption">${reel.caption || ''}</p>
@@ -215,12 +347,18 @@ function initApp() {
       </div>
     `;
 
+    // Se a imagem falhar, mostra o placeholder
     const img = slide.querySelector('img');
     if (img) {
       img.addEventListener('error', () => {
         img.style.display = 'none';
         slide.querySelector('.reel-placeholder').style.display = 'flex';
       });
+    }
+
+    // Vídeos: clique para pausar/despausar + ícone central
+    if (reel.type === 'video') {
+      setupVideoInteractions(slide);
     }
 
     reelsContainer.appendChild(slide);
@@ -247,18 +385,55 @@ function initApp() {
 }
 
 /* ------------------------------------------------------------------
-   8. VÍDEOS: autoplay quando visível, pausa quando sai da tela
+   9. VÍDEOS: pause/clique e ícone central
    ------------------------------------------------------------------ */
+function setupVideoInteractions(slide) {
+  const video = slide.querySelector('video');
+  const pauseOverlay = slide.querySelector('.pause-overlay');
+  const pauseIcon = slide.querySelector('.pause-icon');
+
+  // Clique na tela do vídeo alterna pausa
+  slide.addEventListener('click', (e) => {
+    // Não faz nada se clicar em botões
+    if (e.target.closest('button')) return;
+
+    if (video.paused) {
+      video.play();
+      pauseOverlay.classList.remove('visible');
+    } else {
+      video.pause();
+      pauseOverlay.classList.add('visible');
+    }
+  });
+
+  // Sincroniza ícone quando o vídeo acaba (loop) ou muda de estado
+  video.addEventListener('play', () => {
+    pauseOverlay.classList.remove('visible');
+  });
+  video.addEventListener('pause', () => {
+    pauseOverlay.classList.add('visible');
+  });
+}
+
+/* Vídeos: autoplay quando visível, pausa quando sai da tela */
 function setupVideoObserver() {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        const video = entry.target.querySelector('video');
+        const slide = entry.target;
+        const video = slide.querySelector('video');
         if (!video) return;
+
+        // Detecta se entrou na seção de fotos para tocar música
+        if (slide.dataset.type === 'image' && entry.isIntersecting) {
+          musicShouldPlay = true;
+          initMusic();
+        }
+
         if (entry.isIntersecting) {
-          video.play().catch(() => {});
+          if (video) video.play().catch(() => {});
         } else {
-          video.pause();
+          if (video) video.pause();
         }
       });
     },
@@ -269,7 +444,7 @@ function setupVideoObserver() {
 }
 
 /* ------------------------------------------------------------------
-   9. CURTIDAS (LIKE)
+   10. CURTIDAS (LIKE)
    ------------------------------------------------------------------ */
 function setupLikes() {
   reelsContainer.addEventListener('click', (e) => {
@@ -288,7 +463,7 @@ function toggleLike(btn) {
 }
 
 /* ------------------------------------------------------------------
-   10. BOTÃO DE SOM (ativo por slide de vídeo)
+   11. BOTÃO DE SOM (ativo por slide de vídeo)
    ------------------------------------------------------------------ */
 function setupSound() {
   reelsContainer.addEventListener('click', (e) => {
@@ -309,13 +484,14 @@ function setupSound() {
 }
 
 /* ------------------------------------------------------------------
-   11. DUPLO TOQUE → coração grande + curtida automática
+   12. DUPLO TOQUE → coração grande + curtida automática
    ------------------------------------------------------------------ */
 let lastTap = 0;
 
 function setupDoubleTap() {
   reelsContainer.addEventListener('touchend', (e) => {
     if (e.target.closest('button')) return;
+    if (e.target.closest('.reel-media')) return; // não conflita com pause de vídeo
 
     const now = Date.now();
     const delta = now - lastTap;
@@ -329,6 +505,7 @@ function setupDoubleTap() {
 
   reelsContainer.addEventListener('dblclick', (e) => {
     if (e.target.closest('button')) return;
+    if (e.target.closest('.reel-media')) return;
     handleDoubleTap();
   });
 }
@@ -348,7 +525,7 @@ function handleDoubleTap() {
 }
 
 /* ------------------------------------------------------------------
-   12. "VOLTAR AO INÍCIO" (carta final)
+   13. "VOLTAR AO INÍCIO" (carta final)
    ------------------------------------------------------------------ */
 function setupBackButton() {
   document.getElementById('btn-back').addEventListener('click', () => {
@@ -357,7 +534,7 @@ function setupBackButton() {
 }
 
 /* ------------------------------------------------------------------
-   13. SCROLL: atualiza barra de progresso e esconde dica
+   14. SCROLL: esconde dica após interação
    ------------------------------------------------------------------ */
 function setupScroll() {
   const hint = document.querySelector('.scroll-hint');
@@ -377,14 +554,8 @@ function setupScroll() {
    INICIALIZAÇÃO
    ------------------------------------------------------------------ */
 document.addEventListener('DOMContentLoaded', () => {
-  // Garante que o elemento de áudio exista
-  if (!document.getElementById('bg-music')) {
-    const audio = document.createElement('audio');
-    audio.id = 'bg-music';
-    audio.loop = true;
-    audio.src = 'audio/amizade.mp3';
-    document.body.appendChild(audio);
-  }
+  // Tenta entrar em tela cheia assim que a página carrega
+  requestFullscreen();
 
   buildLockScreen();
 });
