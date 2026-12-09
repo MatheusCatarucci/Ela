@@ -487,11 +487,11 @@ body {
   cursor: pointer;
 }
 
-/* Garante que som e curtir fiquem nas bordas do slide, como nos outros reels */
+/* Garante que som e curtir fiquem embaixo do slide de paisagem */
 .reel-slide-paisagem-single .reel-sound {
   position: absolute;
-  top: calc(28px + var(--safe-top, 0));
-  left: 16px;
+  bottom: calc(125px + var(--safe-bottom, 0));
+  left: 20px;
   z-index: 25;
 }
 
@@ -585,9 +585,9 @@ body {
    ============================================================ */
 .reel-sound {
   position: absolute;
-  top: calc(28px + var(--safe-top, 0));
-  left: 16px;
-  z-index: 20;
+  bottom: calc(125px + var(--safe-bottom, 0));
+  left: 20px;
+  z-index: 25;
   width: 56px;
   height: 56px;
   border: none;
