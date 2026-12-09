@@ -5,11 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0A192F">
   <title>Acesso Privado · Giulia</title>
-  <!-- Fontes: Cherry Bomb para interface, Dancing Script para a carta final -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
-  <!-- Bootstrap Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -19,10 +17,21 @@
   <audio id="bg-music" loop src="audio/amizade.mp3"></audio>
 
   <!-- ============================================================
-       TELA 1: TRAVA DE ACESSO (SELEÇÃO DE PERSONAGENS)
-       Só entra no site se clicar na GIULIA
-       ============================================================ -->
-  <div id="lock-screen" class="lock-screen active">
+     INTRODUÇÃO 2 - ANTES DAS FOTOS
+   ============================================================ -->
+  <section id="intro2" class="intro-screen hidden">
+    <div class="intro-card">
+      <div class="intro-badge">📸</div>
+      <h1>Acesso Privado</h1>
+      <p class="intro-message">Vamos visitar algumas memórias desse ano com Giulia</p>
+      <button type="button" class="btn-next" id="btn-next-2">Próximo</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     TELA DE TRAVA (SELEÇÃO DE PERSONAGENS)
+   ============================================================ -->
+  <section id="lock-screen" class="lock-screen active">
     <div class="lock-overlay">
       <div class="lock-header">
         <h1>Acesso Privado</h1>
@@ -33,13 +42,13 @@
       </div>
       <p id="lock-error" class="lock-error hidden">Personagem incorreta, tente novamente</p>
     </div>
-  </div>
+  </section>
 
   <!-- ============================================================
-       TELA 2 & 3: FEED ESTILO REELS + CARTA FINAL
-       ============================================================ -->
-  <div id="app" class="app hidden">
-    <!-- Mensagem de acerto ao desbloquear -->
+     ÁREA PRINCIPAL (FEED DE REELS + CARTA FINAL)
+   ============================================================ -->
+  <section id="app" class="app hidden">
+    <!-- Mensagem de acerto -->
     <div id="correct-message" class="correct-message hidden">
       <div class="correct-content">PERSONAGEM CORRETO!!</div>
     </div>
@@ -47,7 +56,7 @@
     <div class="reels-container" id="reels-container">
       <!-- Conteúdo gerado dinamicamente -->
     </div>
-  </div>
+  </section>
 
   <script src="script.js"></script>
 </body>
