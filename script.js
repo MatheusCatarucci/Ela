@@ -92,13 +92,13 @@ const reelsData = [
   },
   {
     type: 'image',
-    src: 'assets/img/giulia_e_raissa_cores.jpg',
+    src: 'assets/img/giulia_e_raissa_cores_deitada.jpg',
     caption: 'Festa das cores',
     date: '02/12/2026'
   },
   {
     type: 'image',
-    src: 'assets/img/giulia_estudando_com_matheus.jpeg',
+    src: 'assets/img/giulia_estudando_com_matheus_deitada.jpeg',
     caption: 'Estudando pra última prova do alba',
     date: '25/11/2026'
   },
