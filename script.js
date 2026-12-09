@@ -136,13 +136,13 @@ const reelsData = [
     type: 'image',
     src: 'assets/img/giulia_e_matheus_viotto.jpg',
     caption: 'O primeiro ensaio que eu fui',
-    date: '23/11/2026'
+    date: '19/10/2026'
   },
   {
     type: 'image',
     src: 'assets/img/terraco_deitada.jpg',
     caption: 'Quando sumibos no terraço',
-    date: '02/12//2026',
+    date: '02/12/2026',
     landscape: true
   },
   {
