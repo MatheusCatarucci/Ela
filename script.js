@@ -424,16 +424,22 @@ function initApp() {
     }
   });
 
-  /* Ordem: tudo ordenado por data, da mais antiga para a mais nova.
-     Itens sem data ficam no final. */
-  const ordenados = [...videos, ...imagensVerticais, ...imagensPaisagem].sort((a, b) => {
+  /* Ordem: primeiro todos os vídeos, depois todas as fotos.
+     Dentro de cada grupo, ordenado por data da mais antiga para a mais nova.
+     Itens sem data ficam no final do seu grupo. */
+  const ordenarPorData = (lista) => lista.sort((a, b) => {
     const dateA = parseDateBR(a.date);
     const dateB = parseDateBR(b.date);
     if (!dateA && !dateB) return 0;
-    if (!dateA) return 1; // sem data vai para o final
+    if (!dateA) return 1;
     if (!dateB) return -1;
     return dateA - dateB;
   });
+
+  const ordenados = [
+    ...ordenarPorData([...videos]),
+    ...ordenarPorData([...imagensVerticais, ...imagensPaisagem]),
+  ];
 
   let i = 0;
   let slideIndex = 0;
